@@ -6,10 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do App</title>
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
+    <div class="container">
     <h1>To-Do List</h1>
+    <p id="taskCounter">Total: 0 | Completed: 0</p>
     <div>
         <input type="text" name="" id="taskInput" placeholder="Enter a task">
         <br><br>
@@ -17,45 +20,10 @@
     </div>
     <br><br>
     <ul id="taskList"></ul>
+    </div>
 
+    <script src="script.js"></script>
 
-    <script>
-        const taskInput = document.getElementById('taskInput');
-        const addBtn = document.getElementById('addBtn');
-        const taskList = document.getElementById('taskList');
-
-        addBtn.addEventListener('click', () => {
-            const task = taskInput.value.trim();
-            if (task !== "") {
-                // Create a new <li> element
-                const li = document.createElement('li');
-                li.textContent = task;
-                // Create a delete button
-                const delBtn = document.createElement('button');
-                delBtn.textContent = 'Delete';
-                delBtn.style.marginLeft = '10px';
-                // Add delete functionality
-                delBtn.addEventListener('click', () => {
-                    li.remove();
-                })
-                // Add the delete button to the <li>
-                li.appendChild(delBtn);
-                // Add the <li> to the task list <ul>
-                taskList.appendChild(li);
-                // Clear the input
-                taskInput.value = "";
-
-            } else {
-                alert("Please enter a task!");
-            }
-        })
-
-         taskInput.addEventListener('keypress', (e)=>{
-                    if(e.key === "Enter"){
-                        addBtn.click();
-                    }
-                });
-    </script>
 
 </body>
 
